@@ -1,0 +1,279 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year Countdown | Belongilot Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--page:#efe9e7;}
+*,:before,:after{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(900px 500px at 10% 0%, #e7ddd6 0%, transparent 60%),
+    radial-gradient(900px 500px at 90% 100%, #d8d1ca 0%, transparent 60%),
+    var(--page);
+  display:grid;
+  place-items:center;
+  padding:clamp(.75rem,2.2vw,2rem);
+  font-family:Poppins,"Segoe UI",Arial,sans-serif;
+}
+.poster{
+  container-type:inline-size;
+  position:relative;
+  width:min(1600px,100%);
+  aspect-ratio:16/9;
+  min-height:700px;
+  overflow:hidden;
+  border-radius:clamp(10px,1.2vw,20px);
+  isolation:isolate;
+  background:
+    linear-gradient(115deg,transparent 38%,rgba(255,255,255,.05) 50%,transparent 62%),
+    radial-gradient(60% 55% at 25% 22%,#2b2b2b,transparent 70%),
+    radial-gradient(55% 60% at 82% 72%,#262626,transparent 70%),
+    #050505;
+  box-shadow:0 1.5rem 3rem rgba(0,0,0,.45);
+  color:#fff6dc;
+}
+.poster>*{position:absolute}
+.deco{inset:0;width:100%;height:100%;z-index:0}
+
+.nav{position:absolute;inset:0;z-index:8;pointer-events:none}
+.nav a{
+  position:absolute;top:2cqw;
+  display:inline-flex;align-items:center;gap:.6em;text-decoration:none;color:#1a1408;background:linear-gradient(180deg,#f6df8a,#d4a93a);
+  font:700 1cqw/1 Poppins,"Segoe UI",Arial,sans-serif;letter-spacing:.06em;text-transform:uppercase;
+  padding:.9em 1.2em;border-radius:999px;box-shadow:0 .4cqw 1cqw rgba(0,0,0,.28);pointer-events:auto;
+}
+.nav a:hover{transform:translateY(-2px)}
+.nav a.home{left:2cqw}
+.nav a.alt{right:2cqw;background:rgba(255,241,176,.08);color:#f7e7b2;border:max(1px,.1cqw) solid rgba(246,217,104,.45);box-shadow:none}
+
+.copy{left:0;right:0;top:6.8cqw;text-align:center;display:flex;flex-direction:column;align-items:center;padding:0 8cqw;z-index:5}
+.eyebrow{font:600 .95cqw/1 Poppins,"Segoe UI",Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:rgba(248,233,189,.55);margin-bottom:1cqw}
+h1{
+  margin:0;
+  font:700 5.4cqw/1.06 "Noto Serif",Georgia,serif;
+  letter-spacing:.02em;
+  text-transform:uppercase;
+  color:#fff6dc;
+  text-shadow:0 0 .5cqw #ffd77a,0 0 1.6cqw rgba(255,190,70,.85),0 0 3cqw rgba(255,170,50,.35);
+}
+.year{
+  margin:.3cqw 0 0;
+  font:700 10.8cqw/.85 "Noto Serif",Georgia,serif;
+  line-height:.85;
+  letter-spacing:.02em;
+  background:linear-gradient(180deg,#f7d35a 0%,#e0a92c 22%,#b9801a 45%,#f3d066 60%,#cf9a28 82%,#9a6a12 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 .4cqw 1.2cqw rgba(255,184,60,.35));
+  position:relative;
+}
+.year::after{
+  content:attr(data-year);
+  position:absolute; inset:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,0) 35%,rgba(0,0,0,.15) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  pointer-events:none;
+  mix-blend-mode:screen;
+}
+.sub{font:400 1.15cqw/1.6 "Noto Serif",Georgia,serif;max-width:42cqw;margin:1.1cqw 0 0;color:rgba(248,233,189,.56);text-shadow:0 0 1cqw rgba(255,190,70,.12)}
+.fam{
+  margin:1.8cqw 0 0;
+  font:700 3.4cqw/1.1 "Noto Serif",Georgia,serif;
+  color:#f6d968;
+  letter-spacing:.02em;
+  display:inline-flex;align-items:center;gap:1.2cqw;
+  text-shadow:0 0 1.4cqw rgba(255,190,70,.45), 0 .2cqw .8cqw rgba(0,0,0,.25);
+  padding:.35em .85em;
+  border-radius:.25em;
+  background:linear-gradient(180deg, rgba(255,230,140,.12), rgba(255,215,100,.03));
+  border:max(1px,.12cqw) solid rgba(242,201,74,.45);
+  box-shadow:0 .4cqw 1.2cqw rgba(0,0,0,.18);
+}
+.fam::before,.fam::after{content:"";width:4cqw;height:max(1px,.14cqw);background:#f6d968;opacity:.9}
+
+.countdown-wrap{margin-top:1.8cqw; width:min(72cqw, 1040px);}
+.target{font:600 .85cqw/1.3 Poppins,"Segoe UI",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,233,189,.52);margin-bottom:1cqw;min-height:1.2em}
+.countdown{display:flex;justify-content:center;gap:1cqw;flex-wrap:wrap}
+.unit{
+  min-width:8.2cqw;
+  background:linear-gradient(180deg, rgba(255,246,220,.1), rgba(255,246,220,.03));
+  color:#f7e7b2;
+  border-radius:1cqw;
+  padding:1.1cqw .7cqw .9cqw;
+  box-shadow:0 .6cqw 1.6cqw rgba(0,0,0,.25), inset 0 0 0 max(1px,.08cqw) rgba(246,217,104,.28);
+  backdrop-filter: blur(2px);
+}
+.num{
+  display:block;font:700 3.5cqw/1 "Noto Serif",Georgia,serif;font-variant-numeric:tabular-nums;
+  background:linear-gradient(180deg,#fff1b0,#e3b84a 60%,#b9851d);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.lbl{display:block;margin-top:.6em;font:600 .68cqw/1 Poppins,"Segoe UI",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:rgba(248,233,189,.58)}
+.status{min-height:1.4em;margin-top:1cqw;font:700 1.1cqw/1.4 "Noto Serif",Georgia,serif;color:#f6d968;text-shadow:0 0 1cqw rgba(255,190,70,.35)}
+.local{margin-top:.5cqw;font:500 .78cqw/1.4 Poppins,"Segoe UI",Arial,sans-serif;color:rgba(248,233,189,.42)}
+
+.note{margin-top:14px;font:500 13px/1.5 Poppins,"Segoe UI",Arial,sans-serif;color:#6a5a3a;text-align:center;}
+
+@media (max-width:900px){
+  .poster{aspect-ratio:4/5.8; min-height:780px}
+  .nav a{top:3.5cqw;font-size:2.4cqw;padding:.9em 1em}
+  .nav a.home{left:3.5cqw}.nav a.alt{right:3.5cqw}
+  .copy{top:22cqw;padding:0 7cqw}
+  .eyebrow{font-size:2.1cqw}
+  h1{font-size:8.4cqw}
+  .year{font-size:20cqw;margin-top:.8cqw}
+  .sub{font-size:2.8cqw;max-width:84cqw;margin-top:2.2cqw}
+  .fam{font-size:5.4cqw;margin-top:2.8cqw;padding:.35em .65em}.fam::before,.fam::after{width:4.5cqw}
+  .countdown-wrap{width:100%;margin-top:4.2cqw}
+  .target{font-size:2.2cqw}
+  .countdown{gap:2cqw}
+  .unit{min-width:18cqw;border-radius:2.4cqw;padding:2.6cqw 1.5cqw 2.2cqw}
+  .num{font-size:8.8cqw}.lbl{font-size:2cqw}
+  .status{font-size:3.2cqw}.local{font-size:2.2cqw}
+}
+@media (max-width:520px){
+  .poster{min-height:720px}
+  .copy{top:25cqw}
+  .nav a{font-size:2.5cqw;max-width:42cqw}
+  .unit{min-width:17.5cqw}
+}
+@media (min-width:1800px){
+  .poster{width:min(1900px,96vw); min-height:80vh;}
+  .nav a{font-size:.85cqw}
+}
+@media (min-width:2400px){
+  .poster{width:min(2400px,96vw); min-height:82vh;}
+  .eyebrow{font-size:.9cqw}
+  .sub{font-size:1.1cqw}
+  .target{font-size:.8cqw}
+  .unit{min-width:7.8cqw}
+  .num{font-size:3.4cqw}
+  .lbl{font-size:.58cqw}
+  .status{font-size:1.1cqw}
+  .local{font-size:.72cqw}
+}
+</style>
+</head>
+<body>
+  <div>
+<main class="poster" aria-label="Happy New Year countdown for the Belongilot Family">
+  <svg class="deco" viewBox="0 0 1308 924" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8a5a0c"/><stop offset=".3" stop-color="#f2c94a"/><stop offset=".55" stop-color="#fff1b0"/><stop offset=".8" stop-color="#c18a1f"/><stop offset="1" stop-color="#7a4d08"/></linearGradient>
+      <linearGradient id="gs" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9a6a12"/><stop offset=".5" stop-color="#f6d968"/><stop offset="1" stop-color="#b8821c"/></linearGradient>
+      <filter id="fo" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".02 .04" numOctaves="3" seed="6"/><feDiffuseLighting lighting-color="#ffeaa8" surfaceScale="3"><feDistantLight azimuth="45" elevation="55"/></feDiffuseLighting></filter>
+      <clipPath id="c1"><path d="M800 0H1308V118C1240 100 1190 80 1120 88C1050 96 1010 70 960 68C900 66 850 40 800 0Z"/></clipPath>
+      <clipPath id="c2"><path d="M0 800C70 800 130 830 165 860C190 885 230 905 255 924H0Z"/></clipPath>
+      <g id="fl" fill="none" stroke="#f5dfa0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <ellipse cx="30" cy="0" rx="20" ry="4"/><path d="M10 0C10 6 50 6 50 0C52 45 44 78 30 86C16 78 8 45 10 0Z"/><path d="M11 22H49"/>
+        <circle cx="24" cy="40" r="2.6"/><circle cx="36" cy="54" r="2.6"/><circle cx="29" cy="68" r="2.2"/>
+        <path d="M30 86V148"/><path d="M10 158Q30 140 50 158"/>
+      </g>
+      <path id="sk" d="M0-9L2-2L9 0L2 2L0 9L-2 2L-9 0L-2-2Z" fill="#f5dfa0"/>
+    </defs>
+
+    <path d="M0 34C110 80 250 104 380 94C500 84 580 34 620 0H665C625 52 520 112 380 120C240 126 100 100 0 56Z" fill="#7d520c"/>
+    <path d="M0 0H620C580 34 500 84 380 94C250 104 110 80 0 34Z" fill="url(#g)"/>
+    <path d="M290 924C410 850 570 815 730 818C880 821 985 860 1065 924H1000C930 892 840 872 730 870C600 868 470 890 380 924Z" fill="url(#g)"/>
+    <path d="M1308 636C1270 622 1240 622 1224 624C1240 650 1262 670 1288 680C1252 690 1226 696 1210 690C1240 706 1280 706 1308 692Z" fill="url(#gs)"/>
+    <path d="M1308 706C1240 760 1200 850 1185 924H1308Z" fill="url(#g)"/>
+
+    <g clip-path="url(#c1)"><rect x="800" y="0" width="508" height="130" fill="url(#g)"/><rect x="800" y="0" width="508" height="130" filter="url(#fo)" style="mix-blend-mode:multiply" opacity=".8"/></g>
+    <g clip-path="url(#c2)"><rect x="0" y="790" width="260" height="134" fill="url(#g)"/><rect x="0" y="790" width="260" height="134" filter="url(#fo)" style="mix-blend-mode:multiply" opacity=".8"/></g>
+
+    <g id="fw" stroke="#f2d58a" stroke-linecap="round" fill="#f2d58a"></g>
+
+    <g>
+      <use href="#fl" transform="translate(105 575) rotate(38) translate(-30 0)"/>
+      <use href="#fl" transform="translate(160 598) rotate(-4) translate(-30 0) scale(1.05)"/>
+      <use class="tw" href="#sk" transform="translate(148 562) scale(1.1)"/>
+      <use class="tw" href="#sk" transform="translate(195 583) scale(.8)" style="animation-delay:-1s"/>
+      <use class="tw" href="#sk" transform="translate(96 666) scale(.8)" style="animation-delay:-2s"/>
+      <use class="tw" href="#sk" transform="translate(64 561) scale(.6)" style="animation-delay:-.5s"/>
+    </g>
+    <g transform="translate(1330 -235) scale(-1 1)">
+      <use href="#fl" transform="translate(105 575) rotate(38) translate(-30 0)"/>
+      <use href="#fl" transform="translate(160 598) rotate(-4) translate(-30 0) scale(1.05)"/>
+      <use class="tw" href="#sk" transform="translate(148 562) scale(1.1)" style="animation-delay:-1.5s"/>
+      <use class="tw" href="#sk" transform="translate(195 583) scale(.8)" style="animation-delay:-2.4s"/>
+      <use class="tw" href="#sk" transform="translate(96 666) scale(.8)" style="animation-delay:-.8s"/>
+    </g>
+  </svg>
+
+  <div class="nav">
+    <a class="home" href="index.html">&#8592; Main Banner</a>
+    <a class="alt" href="christmas.html">Christmas &#8594;</a>
+  </div>
+
+  <div class="copy">
+    <div class="eyebrow">Real-Time Countdown</div>
+    <h1>Happy New Year</h1>
+    <div class="year" id="year-badge" data-year="2027">2027</div>
+    <p class="sub">Counting every moment to a fresh new beginning.</p>
+    <p class="fam">The Belongilot Family</p>
+
+    <div class="countdown-wrap">
+      <p class="target" id="target"></p>
+      <div class="countdown" aria-live="polite">
+        <div class="unit"><span class="num" id="days">00</span><span class="lbl">Days</span></div>
+        <div class="unit"><span class="num" id="hours">00</span><span class="lbl">Hours</span></div>
+        <div class="unit"><span class="num" id="mins">00</span><span class="lbl">Minutes</span></div>
+        <div class="unit"><span class="num" id="secs">00</span><span class="lbl">Seconds</span></div>
+      </div>
+      <p class="status" id="status"></p>
+      <p class="local" id="local-time"></p>
+    </div>
+  </div>
+</main>
+<p class="note">New Year countdown for the Belongilot Family</p>
+  </div>
+
+<script>
+(function(){
+  var g=document.getElementById('fw'),s=11;
+  var r=function(){return(s=s*16807%2147483647)/2147483647},h='';
+  function burst(cx,cy,R){
+    for(var i=0;i<44;i++){
+      var a=i*Math.PI*2/44,long=i%2===0,r0=R*.28,r1=R*(long?.8+r()*.2:.5+r()*.15);
+      h+='<line x1="'+(cx+Math.cos(a)*r0).toFixed(1)+'" y1="'+(cy+Math.sin(a)*r0).toFixed(1)+'" x2="'+(cx+Math.cos(a)*r1).toFixed(1)+'" y2="'+(cy+Math.sin(a)*r1).toFixed(1)+'" stroke-width="'+(long?1.6:1)+'"/>';
+      if(long){h+='<circle cx="'+(cx+Math.cos(a)*(r1+9)).toFixed(1)+'" cy="'+(cy+Math.sin(a)*(r1+9)).toFixed(1)+'" r="1.4" stroke="none"/>';}
+    }
+  }
+  burst(112,215,82);burst(1092,782,78);
+  g.innerHTML=h;
+
+  function pad(n){ return String(Math.max(0,n)).padStart(2,'0'); }
+  function nextNewYear(now){ return new Date(now.getFullYear()+1,0,1,0,0,0); }
+  function isNewYearsDay(now){ return now.getMonth()===0 && now.getDate()===1; }
+  function fmt(d){ return d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'}); }
+  function tick(){
+    var now=new Date();
+    var target=nextNewYear(now);
+    var y=String(target.getFullYear());
+    var badge=document.getElementById('year-badge');
+    badge.textContent=y; badge.setAttribute('data-year', y);
+    document.getElementById('target').textContent='New Year begins: ' + fmt(target);
+    var diff=isNewYearsDay(now)?0:(target-now);
+    if(diff<0) diff=0;
+    var total=Math.floor(diff/1000);
+    document.getElementById('days').textContent=pad(Math.floor(total/86400));
+    document.getElementById('hours').textContent=pad(Math.floor((total%86400)/3600));
+    document.getElementById('mins').textContent=pad(Math.floor((total%3600)/60));
+    document.getElementById('secs').textContent=pad(total%60);
+    document.getElementById('status').textContent=isNewYearsDay(now)?("Happy New Year, Belongilot Family! Welcome "+now.getFullYear()+"!"):"";
+    document.getElementById('local-time').textContent='Your local time: ' + now.toLocaleString();
+  }
+  tick();
+  setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>
